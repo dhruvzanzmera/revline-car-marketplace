@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #050c1f;
+  --color-navy-900: #0a1a3f;
+  --color-navy-800: #12275a;
+  --color-navy-700: #1c3570;
+  --color-navy-600: #2c4683;
+
+  --color-electric-50: #eef3ff;
+  --color-electric-100: #dbe5ff;
+  --color-electric-200: #bcd0ff;
+  --color-electric-300: #8eb0ff;
+  --color-electric-400: #5b8cff;
+  --color-electric-500: #2f6bff;
+  --color-electric-600: #1d55ee;
+  --color-electric-700: #1743c4;
+
+  --shadow-card: 0 1px 2px rgb(10 26 63 / 0.04), 0 8px 24px -12px rgb(10 26 63 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(10 26 63 / 0.04), 0 24px 48px -20px rgb(10 26 63 / 0.28);
+  --shadow-glow: 0 10px 30px -10px rgb(47 107 255 / 0.6);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-navy-900 tracking-tight;
+  }
+  ::selection {
+    @apply bg-electric-500 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-electric-500;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-electric-500 text-white shadow-glow hover:bg-electric-600 hover:-translate-y-0.5;
+}
+@utility btn-dark {
+  @apply btn bg-navy-900 text-white hover:bg-navy-800 hover:-translate-y-0.5;
+}
+@utility btn-outline {
+  @apply btn border border-slate-200 bg-white text-navy-900 hover:border-electric-300 hover:text-electric-600;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/20;
+}
+@utility btn-whatsapp {
+  @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5a] hover:-translate-y-0.5;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-slate-400 transition focus:border-electric-400 focus:ring-4 focus:ring-electric-100 focus:outline-none;
+}
+@utility input-error {
+  @apply !border-rose-300 focus:!border-rose-400 focus:!ring-rose-100;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-navy-900;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-electric-500 uppercase;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200/70 bg-white shadow-card;
+}
+
+/* Page transitions (View Transitions API)
+   The old page stays fully visible while the new page dissolves in on top of
+   it — a true cross-fade with no gap. The navbar is its own group so it stays put. */
+header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: vt-page-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  mix-blend-mode: normal;
+}
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: 250ms;
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Toastify theming */
+.Toastify__toast {
+  font-family: var(--font-sans);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card-hover);
+  color: var(--color-navy-900);
+  font-weight: 600;
+  font-size: 14px;
+}
+.Toastify__progress-bar--success { background: var(--color-electric-500); }
+.Toastify__toast-icon svg { fill: var(--color-electric-500); }
+.Toastify__toast--error .Toastify__toast-icon svg { fill: #e11d48; }
+
+/* hide scrollbars on horizontal rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+}
